@@ -1,4 +1,11 @@
-# Courier of the Fog Valley
+# Big Five game prototypes
+
+Two pilot games that score the Big Five from play alone:
+
+- **Courier of the Fog Valley** (this folder): a ~14-minute delivery game. Design: [`docs/design.md`](docs/design.md).
+- **Arcade Trio** ([`arcade/`](arcade/README.md)): a ~12-minute arcade game with a platformer, a snake field and a maze chase. Design: [`docs/arcade-design.md`](docs/arcade-design.md).
+
+## Courier of the Fog Valley
 
 A ~14-minute browser delivery game that scores the Big Five from play alone, with no questions. The full design is in [`docs/design.md`](docs/design.md).
 
