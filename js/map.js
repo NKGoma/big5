@@ -199,7 +199,7 @@ export class ValleyMap {
         if (!this.fog[y][x]) continue;
         const wob = Math.sin(t / 1400 + x * 0.7 + y * 1.3) * 0.04;
         c.fillStyle = `rgba(206,214,222,${0.93 + wob})`;
-        c.fillRect(x * TILE - 1, y * TILE - 1, TILE + 2, TILE + 2);
+        c.fillRect(x * TILE, y * TILE, TILE, TILE);
       }
     }
     // depot

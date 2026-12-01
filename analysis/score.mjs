@@ -74,7 +74,7 @@ export function scoreSample(sessions) {
     const odd = ind.map((i) => mean(i.trials[key].filter((_, j) => j % 2 === 0)));
     const even = ind.map((i) => mean(i.trials[key].filter((_, j) => j % 2 === 1)));
     const r = pearson(odd, even);
-    reliability[key] = { r_half: r, spearman_brown: finite(r) ? (2 * r) / (1 + r) : null, trials: mean(ind.map((i) => i.trials[key].length)) };
+    reliability[key] = { r_half: r, spearman_brown: finite(r) && r > 0 ? (2 * r) / (1 + r) : null, trials: mean(ind.map((i) => i.trials[key].length)) };
   }
   return { ind, elementScores, traitScores, reliability };
 }
@@ -112,5 +112,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeFileSync(out, csv);
   console.log(`Scored ${sessions.length} sessions -> ${out}\n`);
   console.log('Split-half reliability (odd/even trials, Spearman-Brown):');
-  for (const [k, v] of Object.entries(reliability)) console.log(`  ${k.padEnd(3)} trials≈${(v.trials ?? 0).toFixed(1).padStart(5)}  r_sb=${finite(v.spearman_brown) ? v.spearman_brown.toFixed(2) : 'n/a'}`);
+  for (const [k, v] of Object.entries(reliability)) console.log(`  ${k.padEnd(3)} trials≈${(v.trials ?? 0).toFixed(1).padStart(5)}  r_half=${finite(v.r_half) ? v.r_half.toFixed(2) : 'n/a'}  r_sb=${finite(v.spearman_brown) ? v.spearman_brown.toFixed(2) : 'n/a'}`);
 }

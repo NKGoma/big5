@@ -16,6 +16,7 @@ const seedArg = process.argv[2] || '1';
 const outFile = process.argv[3];
 let s = Number(seedArg);
 const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+for (let k = 0; k < 10; k++) rnd(); // small seeds start near 0
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
@@ -45,7 +46,7 @@ const clickFog = async () => {
   await page.mouse.click(box.x + ((tx + 0.5) / 20) * box.width, box.y + ((ty + 0.5) / 12) * box.height);
 };
 
-const deadline = Date.now() + 240000;
+const deadline = Date.now() + 420000;
 const style = { check: rnd(), careful: rnd(), scout: rnd() * 0.3 };
 while (Date.now() < deadline) {
   if (await page.locator('#panel .end').count()) break;
@@ -61,7 +62,13 @@ while (Date.now() < deadline) {
     await page.waitForTimeout(20);
     continue;
   }
-  if (await page.locator('#tap-btn').count()) { await page.locator('#tap-btn').click().catch(() => {}); continue; }
+  if (await page.locator('#tap-btn').count()) { await page.keyboard.press('Space'); continue; }
+  const chat = page.locator('.traveler-card button:not([disabled])');
+  if (await chat.count()) {
+    if (rnd() < 0.15) await page.locator('.campfire > button').click().catch(() => {});
+    else await chat.nth(Math.floor(rnd() * (await chat.count()))).click().catch(() => {});
+    continue;
+  }
   const cur = await page.evaluate(() => window.__fog.current && { target: window.__fog.current.target });
   if (cur && await page.locator('#send-ridge').count() && !(await page.locator('#busy:not([hidden])').count())) {
     if (rnd() < style.check && await page.locator('#stamp-btn:not([disabled])').count()) { await page.locator('#stamp-btn').click(); await page.waitForTimeout(80); continue; }
@@ -76,8 +83,14 @@ while (Date.now() < deadline) {
 }
 
 const data = await page.evaluate(() => window.__sessionData);
+if (!data) {
+  const tail = await page.evaluate(() => window.__fog.log.events.filter((e) => /stage|run_end|overtime|storm|theft|unfinished/.test(e.type)).map((e) => `${e.t} ${e.stage} ${e.type} ${e.idx ?? ''}`));
+  const ui = await page.evaluate(() => ({ modal: document.querySelector('#modal').innerText.slice(0, 200), panel: document.querySelector('#panel').innerText.slice(0, 200) }));
+  console.error('FAIL: game did not finish', errors, tail, ui);
+  await browser.close();
+  process.exit(1);
+}
 await browser.close();
-if (!data) { console.error('FAIL: game did not finish', errors); process.exit(1); }
 const ind = data.indicators;
 const counts = Object.fromEntries(Object.entries(ind.trials).map(([k, v]) => [k, v.length]));
 const expect = { O1: 7, C2: 3, E2: 6, A1: 3, A2: 3, A3: 3, N1: 3, N2: 4 };

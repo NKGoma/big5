@@ -42,7 +42,7 @@ const crateSeq = (() => {
     seq.push(...bag); last = bag[bag.length - 1];
   }
   let i = 0;
-  return () => HOUSES.find((h) => h.id === seq[i++]);
+  return () => { const id = seq[i++]; return HOUSES.find((h) => h.id === id); };
 })();
 
 let current = null; // the delivery being chosen (exposed in test mode)
