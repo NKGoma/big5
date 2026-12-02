@@ -1,9 +1,10 @@
 # Big Five game prototypes
 
-Two pilot games that score the Big Five from play alone:
+Three pilot games that read the Big Five from play alone:
 
 - **Courier of the Fog Valley** (this folder): a ~14-minute delivery game. Design: [`docs/design.md`](docs/design.md).
 - **Arcade Trio** ([`arcade/`](arcade/README.md)): a ~12-minute arcade game with a platformer, a snake field and a maze chase. Design: [`docs/arcade-design.md`](docs/arcade-design.md).
+- **Hollowbrook** ([`hollowbrook/`](hollowbrook/README.md)): a ~22-minute farming and village life sim that reports which way each trait leans, with a confidence level. Design: [`docs/hollowbrook-design.md`](docs/hollowbrook-design.md).
 
 ## Courier of the Fog Valley
 
